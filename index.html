@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Director | OMNI EDITION</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --panel-tech: #0f172a; /* Blue-ish for Tech */
+            --panel-art: #1a0b0b; /* Red-ish for Art */
+            --accent-tech: #38bdf8;
+            --accent-art: #f43f5e;
+            --gold: #d4af37;
+            --text: #e2e8f0;
+            --border: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+        
+        .header h1 { 
+            font-size: 2.5rem; 
+            margin: 0; 
+            background: linear-gradient(to right, var(--accent-tech), var(--gold), var(--accent-art));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .lucky-btn {
+            background: linear-gradient(90deg, var(--accent-tech), var(--accent-art));
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+            transition: transform 0.2s;
+        }
+        .lucky-btn:hover { transform: scale(1.05); }
+
+        /* SECTION DIVIDERS */
+        .section-title {
+            grid-column: 1 / -1;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tech-title { color: var(--accent-tech); border-bottom: 1px solid var(--accent-tech); }
+        .art-title { color: var(--accent-art); border-bottom: 1px solid var(--accent-art); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+        
+        .panel-tech { background: var(--panel-tech); border-left: 3px solid var(--accent-tech); }
+        .panel-art { background: var(--panel-art); border-left: 3px solid var(--accent-art); }
+
+        .panel h3 { margin-top: 0; font-size: 1rem; opacity: 0.8; margin-bottom: 20px;}
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 12px;
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #fff; }
+
+        .full-width { grid-column: 1 / -1; }
+
+        .btn-generate {
+            background: var(--gold);
+            color: #000;
+            font-size: 1.5rem;
+            font-weight: 900;
+            padding: 20px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+        .btn-generate:hover { background: #fff; }
+
+        .output-box {
+            background: #111;
+            color: var(--gold);
+            font-family: 'Courier New', monospace;
+            padding: 30px;
+            border: 1px solid var(--gold);
+            margin-top: 20px;
+            white-space: pre-wrap;
+            position: relative;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--gold);
+            border: none;
+            padding: 5px 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Flow Director <span>Omni</span></h1>
+    <p style="color: #666;">Master Class Engineering + Grand Master Philosophy</p>
+    <button class="lucky-btn" onclick="tryMyLuck()">🎲 RANDOMIZE EVERYTHING</button>
+</div>
+
+<div class="grid">
+
+    <div class="section-title tech-title">Phase I: The Physical Reality (Master Class)</div>
+
+    <div class="panel panel-tech">
+        <h3>🎥 Camera & Optics</h3>
+        <label>Shot Type</label>
+        <select id="shotType">
+            <option value="Wide establishing shot">Wide Establishing Shot</option>
+            <option value="Medium shot">Medium Shot (Waist Up)</option>
+            <option value="Close-up shot">Close-Up (Face)</option>
+            <option value="Extreme close-up macro shot">Macro Detail</option>
+            <option value="Low angle shot">Low Angle (Heroic)</option>
+            <option value="High angle shot">High Angle (Vulnerable)</option>
+            <option value="Over-the-shoulder shot">Over-the-Shoulder</option>
+            <option value="First-person POV shot">POV</option>
+        </select>
+
+        <label>Camera Move</label>
+        <select id="camMove">
+            <option value="static tripod shot">Static</option>
+            <option value="slow cinematic dolly in">Dolly In (Intimacy)</option>
+            <option value="rapid dolly out">Dolly Out (Vertigo)</option>
+            <option value="smooth tracking shot">Tracking (Following)</option>
+            <option value="handheld camera movement">Handheld (Reality)</option>
+            <option value="crane up reveal">Crane Up</option>
+            <option value="orbiting camera shot">Orbit (360)</option>
+        </select>
+        
+        <label>Film Stock / Aesthetics</label>
+        <select id="filmStock">
+            <option value="photorealistic 4k">Standard Digital 4K</option>
+            <option value="shot on 35mm film with grain">35mm Film Grain</option>
+            <option value="vintage VHS tape recording">VHS / Lo-Fi</option>
+            <option value="black and white noir style">B&W Noir</option>
+            <option value="Kodak Portra 400 photography">Kodak Portra (Warm)</option>
+            <option value="cinematic teal and orange">Teal & Orange Blockbuster</option>
+        </select>
+    </div>
+
+    <div class="panel panel-tech">
+        <h3>🧪 Ingredients (Assets)</h3>
+        <label>Subject (Ingredient 1)</label>
+        <input type="text" id="subject" placeholder="e.g. A weary cybernetic soldier">
+        
+        <label>Prop (Ingredient 2)</label>
+        <input type="text" id="prop" placeholder="e.g. holding a flickering lantern">
+        
+        <label>Environment (Ingredient 3)</label>
+        <input type="text" id="env" placeholder="e.g. in a flooded cathedral">
+    </div>
+
+    <div class="panel panel-tech">
+        <h3>🔊 Audio & Time</h3>
+        <label>Time Flow</label>
+        <select id="speed">
+            <option value="">Real-time</option>
+            <option value="in slow motion">Slow Motion (60fps)</option>
+            <option value="in hyperlapse speed">Hyperlapse</option>
+            <option value="frozen in time">Frozen Time</option>
+        </select>
+        
+        <label>Audio Ambience</label>
+        <input type="text" id="audioAmbience" placeholder="e.g. Water dripping, distant choir">
+        
+        <label>Dialogue (Lip Sync)</label>
+        <input type="text" id="audioDialogue" placeholder="e.g. 'Is anyone there?'">
+    </div>
+
+    <div class="section-title art-title">Phase II: The Director's Mind (Grand Master)</div>
+
+    <div class="panel panel-art">
+        <h3>🧠 Psychology & Meaning</h3>
+        <label>Directorial Intent (The "Why")</label>
+        <select id="subtext">
+            <option value="">None (Purely visual)</option>
+            <option value="The environment reflects the character's internal grief">Pathetic Fallacy (World = Emotion)</option>
+            <option value="The camera moves like a stalking predator">The Predator (Unease/Danger)</option>
+            <option value="Time feels dilated and heavy">Temporal Dilation (Eternity)</option>
+            <option value="The beauty is overwhelming and terrifying">The Sublime (Terror + Beauty)</option>
+            <option value="A sense of impending doom">Fatalism (Inevitability)</option>
+            <option value="The line between dream and reality is blurred">Surrealism</option>
+        </select>
+
+        <label>Composition Theory</label>
+        <select id="composition">
+            <option value="">Standard Framing</option>
+            <option value="symmetrical center framing">Kubrick Symmetry (Trap/Order)</option>
+            <option value="frame within a frame">Frame within a Frame (Imprisonment)</option>
+            <option value="heavy negative space">Negative Space (Isolation)</option>
+            <option value="short-sighted framing">Short-Sighting (No Future)</option>
+            <option value="Dutch angle unbalanced">Dutch Angle (Insanity)</option>
+        </select>
+    </div>
+
+    <div class="panel panel-art">
+        <h3>🎭 Symbolism & Action</h3>
+        <label>Visual Symbolism (Semiotics)</label>
+        <input type="text" id="symbolism" placeholder="e.g. The lantern represents dying hope">
+        
+        <label>The Action (Narrative)</label>
+        <textarea id="action" placeholder="Describe the movement here..."></textarea>
+    </div>
+
+    <div class="full-width">
+        <button class="btn-generate" onclick="generateOmniPrompt()">Manifest Vision</button>
+        
+        <div class="output-box">
+            <button class="copy-btn" onclick="copyToClipboard()">COPY</button>
+            <div id="finalOutput">Prompt will manifest here...</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- OMNI RANDOMIZER DATA ---
+    const luckData = {
+        subjects: ["a lonely astronaut", "a detective in the rain", "a monk made of gold", "a glitching android", "a tiger with burning eyes"],
+        props: ["a red umbrella", "a glowing cube", "a broken mirror", "a bouquet of wires", "an ancient sword"],
+        envs: ["a neon city", "a desert at twilight", "an endless library", "a white void", "a stormy ocean"],
+        actions: ["looks up at the sky", "walks slowly into the dark", "sits in silence", "screams without sound", "dances elegantly"],
+        subtexts: ["The environment reflects internal grief", "A sense of impending doom", "The beauty is terrifying", "Time is dilated"],
+        symbols: ["The red color symbolizes danger", "The light represents truth", "The rain represents washing away sins"]
+    };
+
+    function randomChoice(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function tryMyLuck() {
+        document.getElementById('subject').value = randomChoice(luckData.subjects);
+        document.getElementById('prop').value = randomChoice(luckData.props);
+        document.getElementById('env').value = randomChoice(luckData.envs);
+        document.getElementById('action').value = `The subject ${randomChoice(luckData.actions)}.`;
+        document.getElementById('subtext').value = randomChoice(luckData.subtexts);
+        document.getElementById('symbolism').value = randomChoice(luckData.symbols);
+        
+        // Randomize dropdowns
+        const selects = ['shotType', 'camMove', 'filmStock', 'speed', 'composition'];
+        selects.forEach(id => {
+            const el = document.getElementById(id);
+            const options = Array.from(el.querySelectorAll('option')).filter(opt => opt.value !== "");
+            if(options.length) el.value = options[Math.floor(Math.random() * options.length)].value;
+        });
+        
+        generateOmniPrompt();
+    }
+
+    function generateOmniPrompt() {
+        // GET DATA
+        const shot = document.getElementById('shotType').value;
+        const cam = document.getElementById('camMove').value;
+        const stock = document.getElementById('filmStock').value;
+        const speed = document.getElementById('speed').value;
+        const sub = document.getElementById('subject').value;
+        const prop = document.getElementById('prop').value;
+        const env = document.getElementById('env').value;
+        const amb = document.getElementById('audioAmbience').value;
+        const dia = document.getElementById('audioDialogue').value;
+        
+        const subtext = document.getElementById('subtext').value;
+        const comp = document.getElementById('composition').value;
+        const symbol = document.getElementById('symbolism').value;
+        const action = document.getElementById('action').value;
+
+        // BUILD STRING
+        // Strategy: [Grand Master Intent] -> [Physical Description] -> [Action] -> [Technical Specs]
+        
+        let prompt = "";
+
+        // 1. Directorial Intent (The "Soul")
+        if (subtext) prompt += `[Directorial Intent: ${subtext}]. `;
+        if (comp) prompt += `Framing uses ${comp}. `;
+
+        // 2. The Physical Shot (The "Body")
+        prompt += `A ${shot} with ${cam} `;
+        if (speed) prompt += `${speed} `;
+        prompt += `featuring ${sub || "a subject"}`;
+        if (prop) prompt += ` holding ${prop}`;
+        prompt += ` in ${env}. `;
+
+        // 3. The Action & Symbolism
+        if (action) prompt += `${action} `;
+        if (symbol) prompt += `\nVisual symbolism: ${symbol}. `;
+
+        // 4. Technical Specs (The "Polish")
+        prompt += `\n[Style]: ${stock}. High fidelity, cinematic lighting, 8k resolution.`;
+
+        // 5. Audio
+        if (amb || dia) {
+            prompt += `\n[Audio]: `;
+            if (amb) prompt += `Ambience: ${amb}. `;
+            if (dia) prompt += `Dialogue: "${dia}"`;
+        }
+
+        document.getElementById('finalOutput').innerText = prompt;
+    }
+
+    function copyToClipboard() {
+        navigator.clipboard.writeText(document.getElementById('finalOutput').innerText);
+        alert("Prompt copied!");
+    }
+</script>
+
+</body>
+</html>
